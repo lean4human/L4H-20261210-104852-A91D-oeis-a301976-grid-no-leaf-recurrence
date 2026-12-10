@@ -24,6 +24,30 @@
           "value": "只需四个固定的整数系数和首四项，就可以求出任意更长的三行网格中无叶生成子图的数目。"
         }
       },
+      "review": {
+        "boundary_cases": "The first recurrence index is five, so all four lagged widths are positive. No horizontal edge leaves the final column, and degree zero is permitted.",
+        "correspondence": {
+          "conclusion": "The literal grid count satisfies the signed order-four recurrence in the integers, with coefficients 12, −6, −20 and −5 at the successive lags.",
+          "correspondence": "The frozen manuscript, decoded English and Chinese publication statements, and fixed Lean target preserve the same vertex set, edge subsets, degree predicate, index range and recurrence.",
+          "definitions": "Vertices are pairs of a row and a column. Canonical labels enumerate the nearest-neighbour edges. An admissible spanning edge subset has degree different from one at every vertex.",
+          "hypotheses": "The equality applies at every integer width strictly greater than four, which is the same range as Lean natural widths with 4 < n.",
+          "reviewer": "site-review-3iDlLX6X0QvxT9dAZEc_uX-KIyCih3Uwb9OHBUuaksY",
+          "scope": "This registration is the recurrence in FORMULA. The same field’s generating function is equivalent given the starting index and first four counts. The mod-ten conjecture in COMMENTS is a separate target.",
+          "source_statement": "OEIS A301976 FORMULA, Barker’s 30 March 2018 recurrence line, with the sequence name, OFFSET and matchstick interpretation fixing the sequence."
+        },
+        "dependencies": "The proposition depends on its explicit finite grid count. The proposed proof cites the fixed upstream recurrence declaration directly, with topic CI responsible for elaboration and proof verification.",
+        "domains": "Widths for the source sequence start at one. Degrees and finite counts are natural numbers. The recurrence is an equality in the integers.",
+        "evidence": {
+          "audit_sha256": "6cd7344f38ff8c37ef104ea8e38597c6b5f9a88319b28e6c6fb5e02b69d65730",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61afedbd6eba83dc57d78d888f7d752a535443d79b21a2370013ed75445181de"
+        },
+        "nonvacuity": "The empty edge set satisfies the no-leaf predicate. Width five witnesses the index guard and every larger width remains within the quantified domain.",
+        "preparer": "site-publication-89346d5319ae87c75d51246e0e9a1b54e0552b63",
+        "reviewer": "site-review-3iDlLX6X0QvxT9dAZEc_uX-KIyCih3Uwb9OHBUuaksY",
+        "source_sha256": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c",
+        "target_digest": "a682202b415168105ef12c6726d2fd565bbef2e4b05ca2b35bf91cf923912fa6"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "89346d5319ae87c75d51246e0e9a1b54e0552b63",
         "sha256": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a682202b415168105ef12c6726d2fd565bbef2e4b05ca2b35bf91cf923912fa6"
     }
   }

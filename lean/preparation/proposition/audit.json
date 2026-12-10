@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The last column retains its two vertical edges and has no outgoing horizontal label. This also describes width one correctly.",
+      "clause": "grid",
+      "conclusion": "The subtype and its full enumeration give precisely the horizontal and vertical grid adjacencies in the manuscript.",
+      "definitions": "Two tags encode vertical edges in each column. Three tags encode horizontal edges to the next column, one per row. Each unordered adjacency gets one label.",
+      "dependencies": "The Fintype instance enumerates exactly the filtered labels. Grid incidence lists both endpoints of each label.",
+      "hypotheses": "OEIS starts at width one. Every n in the recurrence and every shifted width is positive.",
+      "nonvacuity": "At width one there are three vertices and two vertical edges, so the edge model exists at the first source index.",
+      "quantifiers": "For each relevant width n, the finite vertex set has all three rows and all n columns.",
+      "scope_and_credit": "The grid interpretation is part of Peter Kagey’s OEIS sequence definition. This clause supplies the counting domain for Barker’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex has degree zero and passes. Boundary vertices use their actual incident grid edges.",
+      "clause": "degree",
+      "conclusion": "The Lean predicate accepts exactly the spanning edge sets with no vertex of degree one.",
+      "definitions": "Degree is the cardinality of the selected edges incident to x. Testing degree different from one gives the source’s no-orphan-end condition.",
+      "dependencies": "The degree filter uses both endpoints from the canonical vertical or horizontal edge label, so incidence does not depend on an edge orientation.",
+      "hypotheses": "The selected edges are subsets of the grid edge set. There is no connectedness or positive degree requirement.",
+      "nonvacuity": "With no selected edges every degree is zero, so the predicate has at least one satisfying edge set.",
+      "quantifiers": "For each edge set H, every vertex x in the full product Fin 3 × Fin n is subject to the degree test.",
+      "scope_and_credit": "The degree test spells out the leaf condition of Kagey’s sequence and the matchstick comparison in the COMMENTS field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is present in the powerset. At width one it is the only survivor, consistent with the first source term.",
+      "clause": "count",
+      "conclusion": "Each surviving edge set gives one spanning subgraph and every admissible spanning subgraph gives its unique edge set.",
+      "definitions": "The powerset supplies candidate edge sets and NoLeaf selects the survivors. Their cardinality is the literal sequence count.",
+      "dependencies": "The count uses gridEdges, the full set of valid labels, together with NoLeaf on the fixed vertex set.",
+      "hypotheses": "The vertex set stays fixed across the powerset, and the filter imposes only the all-vertex degree test.",
+      "nonvacuity": "The count is always at least one at positive width because the empty selection satisfies every degree test.",
+      "quantifiers": "For each width the cardinality ranges over every subset of the full grid edge set exactly once.",
+      "scope_and_credit": "The assumptions make the edge-subset convention explicit for OEIS A301976. They impose no extra graph restriction on Barker’s recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width four is excluded. Width five is included and accesses exactly the four positive widths from four down to one.",
+      "clause": "range",
+      "conclusion": "The Lean implication asserts the equality for every index required by the source.",
+      "definitions": "The natural-number variable n is the column count. Source integers greater than four and Lean naturals greater than four index the same widths.",
+      "dependencies": "The OEIS offset is one. At admissible widths all four Lean natural-number differences have the intended positive values.",
+      "hypotheses": "The only guard is 4 < n. It entails positivity of n and of n − 1 through n − 4.",
+      "nonvacuity": "The hypothesis has the explicit witness n = 5 and applies to all larger widths.",
+      "quantifiers": "The recurrence is universal over natural-number widths satisfying the strict inequality 4 < n.",
+      "scope_and_credit": "The strict threshold is part of Barker’s 30 March 2018 FORMULA line. The separate mod-ten question has a different threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 all lagged widths are positive. This keeps index subtraction distinct from the ring subtraction between counts.",
+      "clause": "integers",
+      "conclusion": "The three subtractions of weighted counts are integer subtractions with the signs recorded in the OEIS formula.",
+      "definitions": "The count itself has type ℕ. Its explicit cast on the left of the equality fixes the right-hand arithmetic in ℤ.",
+      "dependencies": "The common type of equality fixes the coefficients, products and differences on the right to be integers.",
+      "hypotheses": "The guard is on the index. The count expression has no extra sign assumptions or truncating natural-number arithmetic.",
+      "nonvacuity": "Counts exist at every required width, and each one has its canonical image in the integers.",
+      "quantifiers": "At each admissible n, the recurrence compares integer values of the five finite counts.",
+      "scope_and_credit": "Integer arithmetic is the conventional reading of the signed OEIS recurrence. It leaves the underlying grid count natural-valued.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial admissible index five, the right side uses widths four through one. This matches the OEIS starting index.",
+      "clause": "recurrence",
+      "conclusion": "The respective coefficients on a(n−1), a(n−2), a(n−3) and a(n−4) are 12, −6, −20 and −5. Lean states the positive equality.",
+      "definitions": "Each a term denotes the same literal no-leaf grid-subgraph count at the specified width.",
+      "dependencies": "The upstream barker_a301976 declaration has the same guard, literal count and integer equality, with the local vocabulary copied in Target.",
+      "hypotheses": "The recurrence requires only n > 4. The count definition fixes the initial values without adding initial-value hypotheses.",
+      "nonvacuity": "The target includes every admissible width starting at five, with a grid count defined at every lag.",
+      "quantifiers": "For every n with 4 < n, the equality includes exactly the current count and its four lagged counts.",
+      "scope_and_credit": "The source credits Colin Barker for the recurrence and Peter Kagey for the entry. The fixed TrureTuring theorem supplies the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61afedbd6eba83dc57d78d888f7d752a535443d79b21a2370013ed75445181de",
+  "repository": "lean4human/L4H-20261210-104852-A91D-oeis-a301976-grid-no-leaf-recurrence",
+  "reviewer_operation": "site-review-3iDlLX6X0QvxT9dAZEc_uX-KIyCih3Uwb9OHBUuaksY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence name, offset, matchstick interpretation and exact FORMULA recurrence were checked against the frozen manuscript and Lean bytes. The clauses account for the full nearest-neighbour edge set, the degree condition at every retained vertex, the literal count including the empty selection, the strict index guard, the integer arithmetic and all four signed lags. The generating-function line and independent mod-ten clause are separately located and do not add hypotheses to the recurrence. The credit follows the entry’s AUTHOR and FORMULA fields and the fixed upstream theorem.",
+  "source_digest": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c",
+  "target_id": "proposition"
+}
