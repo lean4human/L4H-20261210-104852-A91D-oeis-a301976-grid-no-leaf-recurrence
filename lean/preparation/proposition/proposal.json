@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, form the $3\\times n$ grid graph by joining horizontally or vertically adjacent grid points.",
+      "id": "grid",
+      "lean_fragment": "{p : Fin n × Fin 5 // p.2.val < 2 ∨ p.1.val + 1 < n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of edge subsets for which every vertex of the resulting spanning subgraph has degree different from $1$.",
+      "id": "degree",
+      "lean_fragment": "∀ x : Fin 3 × Fin n, A301976Recurrence.degree H x ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All $3n$ vertices are retained. Isolated vertices and the empty edge set are allowed.",
+      "id": "count",
+      "lean_fragment": "((A301976Recurrence.gridEdges n).powerset.filter (A301976Recurrence.NoLeaf (n := n))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Barker conjectured that the following holds for every integer $n>4$.",
+      "id": "range",
+      "lean_fragment": "∀ n : ℕ, 4 < n →\n    (A301976Recurrence.a n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence uses subtraction in the integers.",
+      "id": "integers",
+      "lean_fragment": "(A301976Recurrence.a n : ℤ) =\n      12 * A301976Recurrence.a (n - 1) - 6 * A301976Recurrence.a (n - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=12a(n-1)-6a(n-2)-20a(n-3)-5a(n-4).$$",
+      "id": "recurrence",
+      "lean_fragment": "  ∀ n : ℕ, 4 < n →\n    (A301976Recurrence.a n : ℤ) =\n      12 * A301976Recurrence.a (n - 1) - 6 * A301976Recurrence.a (n - 2) -\n        20 * A301976Recurrence.a (n - 3) - 5 * A301976Recurrence.a (n - 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89346d5319ae87c75d51246e0e9a1b54e0552b63",
+  "reading": {
+    "en": {
+      "contribution": "The order-four recurrence determines all longer-width counts from the first four values. The formal target fixes the literal spanning edge-subset count and uses integer arithmetic for the recurrence.",
+      "credit": "Peter Kagey authored OEIS A301976 on 29 March 2018. Its FORMULA field credits Colin Barker with the recurrence conjecture on 30 March 2018. The cited fixed TrureTuring declaration gives the subsequent formal proof.",
+      "motivation": "Counting grid edge subsets that avoid vertices of degree one gives OEIS A301976, also described by placing unit matchsticks with no orphaned end.",
+      "statement": "For each positive integer $n$, form the $3\\times n$ grid graph by joining horizontally or vertically adjacent grid points. Let $a(n)$ be the number of edge subsets for which every vertex of the resulting spanning subgraph has degree different from $1$. Barker conjectured that the following holds for every integer $n>4$.\n\n$$a(n)=12a(n-1)-6a(n-2)-20a(n-3)-5a(n-4).$$",
+      "title": "Barker’s recurrence conjecture for leafless spanning subgraphs of a three-row grid (OEIS A301976)"
+    },
+    "zh": {
+      "contribution": "该四阶递推由首四项确定更长网格的计数。Lean 命题固定生成边子图的字面计数，并在整数中陈述递推等式。",
+      "credit": "Peter Kagey 于 2018 年 3 月 29 日建立 OEIS A301976。FORMULA 栏将递推猜想归于 2018 年 3 月 30 日的 Colin Barker。后续形式化证明见固定版本中所引的 TrureTuring 声明。",
+      "motivation": "三行网格中不出现度为一顶点的边集数形成 OEIS A301976，也可解释为在格点之间摆放单位火柴且没有孤立的火柴端点。",
+      "statement": "对每个正整数 $n$，把横向或纵向相邻的格点相连，得到 $3\\times n$ 网格图。令 $a(n)$ 为满足下列条件的边集数：保留所有格点所得的生成子图中，每个顶点的度都不等于 $1$。Barker 猜想对每个整数 $n>4$ 都有\n\n$$a(n)=12a(n-1)-6a(n-2)-20a(n-3)-5a(n-4).$$",
+      "title": "Barker 关于三行网格无叶生成子图的递推猜想（OEIS A301976）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-104852-A91D-oeis-a301976-grid-no-leaf-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first recurrence index is five, so all four lagged widths are positive. No horizontal edge leaves the final column, and degree zero is permitted.",
+    "correspondence": {
+      "conclusion": "The literal grid count satisfies the signed order-four recurrence in the integers, with coefficients 12, −6, −20 and −5 at the successive lags.",
+      "correspondence": "The frozen manuscript, decoded English and Chinese publication statements, and fixed Lean target preserve the same vertex set, edge subsets, degree predicate, index range and recurrence.",
+      "definitions": "Vertices are pairs of a row and a column. Canonical labels enumerate the nearest-neighbour edges. An admissible spanning edge subset has degree different from one at every vertex.",
+      "hypotheses": "The equality applies at every integer width strictly greater than four, which is the same range as Lean natural widths with 4 < n.",
+      "reviewer": "site-review-3iDlLX6X0QvxT9dAZEc_uX-KIyCih3Uwb9OHBUuaksY",
+      "scope": "This registration is the recurrence in FORMULA. The same field’s generating function is equivalent given the starting index and first four counts. The mod-ten conjecture in COMMENTS is a separate target.",
+      "source_statement": "OEIS A301976 FORMULA, Barker’s 30 March 2018 recurrence line, with the sequence name, OFFSET and matchstick interpretation fixing the sequence."
+    },
+    "dependencies": "The proposition depends on its explicit finite grid count. The proposed proof cites the fixed upstream recurrence declaration directly, with topic CI responsible for elaboration and proof verification.",
+    "domains": "Widths for the source sequence start at one. Degrees and finite counts are natural numbers. The recurrence is an equality in the integers.",
+    "nonvacuity": "The empty edge set satisfies the no-leaf predicate. Width five witnesses the index guard and every larger width remains within the quantified domain.",
+    "preparer": "site-publication-89346d5319ae87c75d51246e0e9a1b54e0552b63",
+    "reviewer": "site-review-3iDlLX6X0QvxT9dAZEc_uX-KIyCih3Uwb9OHBUuaksY",
+    "source_sha256": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c",
+    "target_digest": "a682202b415168105ef12c6726d2fd565bbef2e4b05ca2b35bf91cf923912fa6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A301976, FORMULA, the recurrence line in “Conjectures from Colin Barker, Mar 30 2018”: “a(n) = 12*a(n-1) - 6*a(n-2) - 20*a(n-3) - 5*a(n-4) for n>4.”",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey authored OEIS A301976, and its FORMULA field credits the recurrence conjecture to Colin Barker on 30 March 2018. TrureTuring proved the recurrence for the literal grid count at every index n > 4 in D5.S1.Words.Patterns.GridNoLeafSubgraphRecurrence.barker_a301976 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "89346d5319ae87c75d51246e0e9a1b54e0552b63",
+    "sha256": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c"
+  },
+  "source_digest": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c",
+  "sources": {
+    "README.md": {
+      "sha256": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\n\nopen scoped Classical\n\n/- Grid count definitions adapted from TrureTuring, revision 1161e97e2525bf5f234321685d4420c8c52f30a4.\n   D5/S1/Words/Patterns/GridNoLeafSubgraphRecurrence.lean -/\n\n/-- Canonical labels for the unordered nearest-neighbour edges of a `3 x n` grid. -/\nabbrev A301976Recurrence.Edge (n : ℕ) :=\n  {p : Fin n × Fin 5 // p.2.val < 2 ∨ p.1.val + 1 < n}\n\nnoncomputable instance A301976Recurrence.instFintypeEdge (n : ℕ) :\n    Fintype (A301976Recurrence.Edge n) :=\n  Fintype.ofFinset (p := {p : Fin n × Fin 5 | p.2.val < 2 ∨ p.1.val + 1 < n})\n    ((Finset.univ : Finset (Fin n × Fin 5)).filter\n      (fun p ↦ p.2.val < 2 ∨ p.1.val + 1 < n))\n    (by intro p; simp)\n\n/-- Every canonical grid-edge label occurs exactly once. -/\nnoncomputable def A301976Recurrence.gridEdges (n : ℕ) :\n    Finset (A301976Recurrence.Edge n) := Finset.univ\n\n/-- The number of selected grid edges incident to a vertex. -/\nnoncomputable def A301976Recurrence.degree {n : ℕ}\n    (H : Finset (A301976Recurrence.Edge n)) (x : Fin 3 × Fin n) : ℕ :=\n  (H.filter fun e ↦\n    if hk : e.1.2.val < 2 then\n      x = (⟨e.1.2.val, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val + 1, by omega⟩, e.1.1)\n    else\n      x = (⟨e.1.2.val - 2, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val - 2, by omega⟩, ⟨e.1.1.val + 1, by omega⟩)).card\n\n/-- A spanning edge-subgraph has no leaf; isolated vertices are allowed. -/\ndef A301976Recurrence.NoLeaf {n : ℕ} (H : Finset (A301976Recurrence.Edge n)) : Prop :=\n  ∀ x : Fin 3 × Fin n, A301976Recurrence.degree H x ≠ 1\n\n/-- The literal number of no-leaf spanning edge-subgraphs of the `3 x n` grid. -/\nnoncomputable def A301976Recurrence.a (n : ℕ) : ℕ :=\n  ((A301976Recurrence.gridEdges n).powerset.filter (A301976Recurrence.NoLeaf (n := n))).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 < n →\n    (A301976Recurrence.a n : ℤ) =\n      12 * A301976Recurrence.a (n - 1) - 6 * A301976Recurrence.a (n - 2) -\n        20 * A301976Recurrence.a (n - 3) - 5 * A301976Recurrence.a (n - 4)\n",
+    "state": "preparing",
+    "target_digest": "a682202b415168105ef12c6726d2fd565bbef2e4b05ca2b35bf91cf923912fa6"
+  },
+  "target_id": "proposition"
+}
