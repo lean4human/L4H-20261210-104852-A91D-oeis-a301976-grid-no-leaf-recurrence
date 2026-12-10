@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-104852-A91D-oeis-a301976-grid-no-leaf-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, form the $3\\times n$ grid graph by joining horizontally or vertically adjacent grid points. Let $a(n)$ be the number of edge subsets for which every vertex of the resulting spanning subgraph has degree different from $1$. Barker conjectured that the following holds for every integer $n>4$.\n\n$$a(n)=12a(n-1)-6a(n-2)-20a(n-3)-5a(n-4).$$",
+          "title": "Barker’s recurrence conjecture for leafless spanning subgraphs of a three-row grid (OEIS A301976)",
+          "value": "Four fixed integer coefficients and the first four counts would determine the number of leafless spanning subgraphs of every longer three-row grid."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，把横向或纵向相邻的格点相连，得到 $3\\times n$ 网格图。令 $a(n)$ 为满足下列条件的边集数：保留所有格点所得的生成子图中，每个顶点的度都不等于 $1$。Barker 猜想对每个整数 $n>4$ 都有\n\n$$a(n)=12a(n-1)-6a(n-2)-20a(n-3)-5a(n-4).$$",
+          "title": "Barker 关于三行网格无叶生成子图的递推猜想（OEIS A301976）",
+          "value": "只需四个固定的整数系数和首四项，就可以求出任意更长的三行网格中无叶生成子图的数目。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "A301976, FORMULA, the recurrence line in “Conjectures from Colin Barker, Mar 30 2018”: “a(n) = 12*a(n-1) - 6*a(n-2) - 20*a(n-3) - 5*a(n-4) for n>4.”",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey authored OEIS A301976, and its FORMULA field credits the recurrence conjecture to Colin Barker on 30 March 2018. TrureTuring proved the recurrence for the literal grid count at every index n > 4 in D5.S1.Words.Patterns.GridNoLeafSubgraphRecurrence.barker_a301976 at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "89346d5319ae87c75d51246e0e9a1b54e0552b63",
+        "sha256": "b7a56245496f7834f66aed83c4741dfea2fa9ef4ea0154b98833b504fa87118c"
+      },
+      "state": "preparing",
+      "target_digest": "a682202b415168105ef12c6726d2fd565bbef2e4b05ca2b35bf91cf923912fa6"
+    }
+  }
 }
